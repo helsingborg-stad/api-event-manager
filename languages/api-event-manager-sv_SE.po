@@ -195,8 +195,8 @@ msgid "Occasions"
 msgstr "Tillfällen"
 
 #: source/php/AcfFields/php/event-time-fields.php:16
-msgid "When is the event scheduled to take place? You have the option to establish a recurring schedule or specify up to 10 distinct dates and times."
-msgstr "När är evenemanget planerat att äga rum? Du har möjlighet att etablera ett återkommande schema eller specificera upp till 10 olika datum och tider."
+msgid "When is the event scheduled to take place? You have the option to establish a recurring schedule or specify up to 20 distinct dates and times."
+msgstr "När är evenemanget planerat att äga rum? Du har möjlighet att etablera ett återkommande schema eller specificera upp till 20 olika datum och tider."
 
 #: source/php/AcfFields/php/event-time-fields.php:31
 msgid "Add occation"

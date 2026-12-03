@@ -8,7 +8,7 @@
             "name": "occasions",
             "aria-label": "",
             "type": "repeater",
-            "instructions": "When is the event scheduled to take place? You have the option to establish a recurring schedule or specify up to 10 distinct dates and times.",
+            "instructions": "When is the event scheduled to take place? You have the option to establish a recurring schedule or specify up to 20 distinct dates and times.",
             "required": 1,
             "conditional_logic": 0,
             "wrapper": {
@@ -21,7 +21,7 @@
             "layout": "block",
             "pagination": 0,
             "min": 1,
-            "max": 10,
+            "max": 20,
             "collapsed": "",
             "button_label": "Add occation",
             "rows_per_page": 20,
