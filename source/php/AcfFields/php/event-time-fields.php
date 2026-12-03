@@ -11,7 +11,7 @@
             'name' => 'occasions',
             'aria-label' => '',
             'type' => 'repeater',
-            'instructions' => __('When is the event scheduled to take place? You have the option to establish a recurring schedule or specify up to 10 distinct dates and times.', 'api-event-manager'),
+            'instructions' => __('When is the event scheduled to take place? You have the option to establish a recurring schedule or specify up to 20 distinct dates and times.', 'api-event-manager'),
             'required' => 1,
             'conditional_logic' => 0,
             'wrapper' => array(
@@ -24,7 +24,7 @@
             'layout' => 'block',
             'pagination' => 0,
             'min' => 1,
-            'max' => 10,
+            'max' => 20,
             'collapsed' => '',
             'button_label' => __('Add occation', 'api-event-manager'),
             'rows_per_page' => 20,
