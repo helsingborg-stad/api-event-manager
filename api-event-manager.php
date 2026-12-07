@@ -63,6 +63,7 @@ $app->cleanUpExpiredEvents();
 $app->modifyAdminTablesColumns();
 $app->disableGutenbergEditor();
 $app->setupPostTypes();
+$app->disableTrashForPostTypes();
 $app->setupTaxonomies();
 $app->setupOrganizations();
 $app->setupUserRoles();

@@ -1,5 +1,6 @@
 {
     "recommendations": [
-        "wongjn.php-sniffer"
+        "wongjn.php-sniffer",
+        "bmewburn.vscode-intelephense-client"
     ]
 }
