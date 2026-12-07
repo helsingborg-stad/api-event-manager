@@ -145,6 +145,13 @@ class App
         $this->hooksRegistrar->register($eventPostType);
     }
 
+    public function disableTrashForPostTypes(): void
+    {
+        $postTypes                = [$this->appConfig->getEventPostType()];
+        $disableTrashForPostTypes = new \EventManager\Modifiers\DisableTrashForPostTypes($postTypes, $this->wpService);
+        $this->hooksRegistrar->register($disableTrashForPostTypes);
+    }
+
     public function setupTaxonomies(): void
     {
         $this->hooksRegistrar->register(new \EventManager\Taxonomies\Audience($this->wpService));
