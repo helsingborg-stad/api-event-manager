@@ -1,12 +1,11 @@
 const path = require('path');
 const { WebpackManifestPlugin } = require('webpack-manifest-plugin');
 const WebpackNotifierPlugin = require('webpack-notifier');
-const { CleanWebpackPlugin } = require('clean-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const RemoveEmptyScripts = require('webpack-remove-empty-scripts');
 const CssMinimizerWebpackPlugin = require('css-minimizer-webpack-plugin');
-const { getIfUtils, removeEmpty } = require('webpack-config-utils');
-const { ifProduction } = getIfUtils(process.env.NODE_ENV);
+const isProduction = process.env.NODE_ENV === 'production';
+const ifProduction = (productionValue, developmentValue) => (isProduction ? productionValue : developmentValue);
 
 module.exports = {
 	mode: ifProduction('production', 'development'),
@@ -25,6 +24,7 @@ module.exports = {
 		filename: ifProduction('[name].[contenthash].js', '[name].js'),
 		path: path.resolve(__dirname, 'dist'),
 		publicPath: '',
+		clean: true,
 	},
 	/**
 	 * Define external dependencies here
@@ -65,7 +65,7 @@ module.exports = {
 					{
 						loader: 'css-loader',
 						options: {
-							importLoaders: 3, // 0 => no loaders (default); 1 => postcss-loader; 2 => sass-loader
+							importLoaders: 2, // 0 => no loaders (default); 1 => postcss-loader; 2 => sass-loader
 						},
 					},
 					{
@@ -76,7 +76,6 @@ module.exports = {
 						loader: 'sass-loader',
 						options: {},
 					},
-					'import-glob-loader',
 				],
 			},
 			/**
@@ -92,17 +91,13 @@ module.exports = {
 	resolve: {
 		extensions: ['.tsx', '.ts', '.js'],
 	},
-	plugins: removeEmpty([
+	plugins: [
 	
 		/**
 		 * Fix CSS entry chunks generating js file
 		 */
 		new RemoveEmptyScripts(),
 
-		/**
-		 * Clean dist folder
-		 */
-		new CleanWebpackPlugin(),
 		/**
 		 * Output CSS files
 		 */
@@ -145,7 +140,7 @@ module.exports = {
 				},
 			})
 		),
-	]).filter(Boolean),
+	].filter(Boolean),
 	devtool: 'source-map',
 	stats: { children: false },
 };
