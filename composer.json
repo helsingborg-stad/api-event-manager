@@ -47,9 +47,9 @@
     },
     "minimum-stability": "dev",
     "require": {
-        "php": ">=8.1",
+        "php": ">=8.2",
         "helsingborg-stad/acf-export-manager": ">=1.0.0",
-        "helsingborg-stad/wpservice": "^2.0",
+        "helsingborg-stad/wpservice": "^3.0",
         "helsingborg-stad/acfservice": "^1.0",
         "erusev/parsedown": "*"
     },

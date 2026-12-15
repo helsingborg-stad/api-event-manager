@@ -31,7 +31,7 @@ class EmailNotificationSenderTest extends TestCase
     {
         return new class implements WpMail {
             public array $sentEmails = [];
-            public function wpMail(string|array $to, string $subject, string $message, string|array $headers = '', string|array $attachments = []): bool
+            public function wpMail(string|array $to, string $subject, string $message, string|array $headers = '', string|array $attachments = [], string|array $embeds = []): bool
             {
                 $this->sentEmails[] = [
                     'to'          => $to,
