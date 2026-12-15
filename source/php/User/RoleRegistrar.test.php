@@ -34,7 +34,7 @@ class RoleRegistrarTest extends TestCase
                 return true;
             }
 
-            public function addRole(string $role, string $displayName, array $capabilities = []): mixed
+            public function addRole(string $role, string $displayName, $capabilities = []): mixed
             {
                 $this->registeredRoles[$role] = [$role, $displayName, $capabilities];
                 return null;
