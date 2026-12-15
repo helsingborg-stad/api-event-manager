@@ -13,6 +13,21 @@ permissions:
   contents: read
 
 jobs:
+  npm:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 24
+    - name: Verify clean install
+      run: npm ci --no-progress --no-audit
+    - name: Verify release version update
+      run: |
+        npm pkg set version=0.0.0
+        npm update --package-lock-only --no-audit --no-fund
+        npm ci --no-progress --no-audit
+
   build:
 
     runs-on: ubuntu-latest
