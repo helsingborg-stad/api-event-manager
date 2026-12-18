@@ -200,6 +200,7 @@ class App
 
         $capabilities = [
             new \EventManager\User\UserHasCap\Implementations\AssignEventTerms(),
+            new \EventManager\User\UserHasCap\Implementations\AssignOrganizationTerms($this->appConfig->getOrganizationTaxonomy()),
             new \EventManager\User\UserHasCap\Implementations\EditEvents(),
             new \EventManager\User\UserHasCap\Implementations\EditEvent($postBelongsToSameOrganizationAsUser, $this->wpService),
             new \EventManager\User\UserHasCap\Implementations\EditOthersEvents(),
