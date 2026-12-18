@@ -66,5 +66,5 @@
             "dealerdirect/phpcodesniffer-composer-installer": true
         }
     },
-    "version": "3.21.3"
+    "version": "3.21.4"
 }
